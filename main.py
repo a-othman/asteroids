@@ -45,6 +45,12 @@ if __name__ == "__main__":
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+            for shot in shots:
+                if i.collides_with(shot)==True:
+                    log_event("asteroid_shot")
+                    shot.kill()
+                    i.split()
+
 
         pygame.display.flip()
         dt = clock.tick(60) / 1000.0
